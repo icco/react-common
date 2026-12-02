@@ -41,7 +41,7 @@ export const Footer = async ({
   ]);
 
   return (
-    <footer className="mx-auto max-w-5xl pt-[14vh] pb-[8vh]">
+    <footer className="mx-auto w-full max-w-5xl pt-[14vh] pb-[8vh]">
       <div className="divider" />
       <div className="footer sm:footer-horizontal items-center p-4">
         <aside className="grid-flow-col items-center">

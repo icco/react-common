@@ -64,7 +64,11 @@ describe("XXIIVVRing", () => {
     });
     vi.stubGlobal(
       "fetch",
-      vi.fn().mockRejectedValue(new TypeError("fetch failed", { cause }))
+      vi
+        .fn()
+        .mockRejectedValue(
+          Object.assign(new TypeError("fetch failed"), { cause })
+        )
     );
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});

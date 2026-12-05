@@ -9,7 +9,7 @@ const describeFailure = (error: unknown): string => {
   if (!(error instanceof Error)) {
     return String(error);
   }
-  const code = (error.cause as { code?: unknown } | undefined)?.code;
+  const code = (error as { cause?: { code?: unknown } }).cause?.code;
   return typeof code === "string"
     ? `${error.message} (${code})`
     : error.message;

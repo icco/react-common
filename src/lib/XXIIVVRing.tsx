@@ -5,6 +5,16 @@ import {
 } from "lucide-react";
 import { JSDOM } from "jsdom";
 
+const describeFailure = (error: unknown): string => {
+  if (!(error instanceof Error)) {
+    return String(error);
+  }
+  const code = (error.cause as { code?: unknown } | undefined)?.code;
+  return typeof code === "string"
+    ? `${error.message} (${code})`
+    : error.message;
+};
+
 const fetchSites = async (): Promise<{
   prev: string;
   rand: string;
@@ -12,6 +22,9 @@ const fetchSites = async (): Promise<{
 } | null> => {
   try {
     const response = await fetch("https://webring.xxiivv.com/");
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
     const html = await response.text();
 
     const dom = new JSDOM(html);
@@ -45,7 +58,9 @@ const fetchSites = async (): Promise<{
       };
     }
   } catch (error) {
-    console.error("Error fetching ring data:", error);
+    console.warn(
+      `XXIIVV webring unavailable, using fallback links: ${describeFailure(error)}`
+    );
   }
 
   return null;

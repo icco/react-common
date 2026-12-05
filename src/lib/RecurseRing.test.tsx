@@ -35,6 +35,7 @@ describe("RecurseRing", () => {
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue({
+        ok: true,
         json: () => Promise.resolve(mockSites),
       })
     );
@@ -57,7 +58,7 @@ describe("RecurseRing", () => {
       "fetch",
       vi.fn().mockRejectedValue(new Error("network error"))
     );
-    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(console, "warn").mockImplementation(() => {});
     render(await RecurseRing({}));
     expect(screen.getByText("Previous Site").closest("a")).toHaveAttribute(
       "href",
@@ -70,6 +71,43 @@ describe("RecurseRing", () => {
     expect(screen.getByText("Next Site").closest("a")).toHaveAttribute(
       "href",
       "https://ring.recurse.com/next?id=45"
+    );
+  });
+
+  it("logs one warning line with the failure code when fetch fails", async () => {
+    const cause = Object.assign(new Error("getaddrinfo ENOTFOUND host"), {
+      code: "ENOTFOUND",
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockRejectedValue(new TypeError("fetch failed", { cause }))
+    );
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    render(await RecurseRing({}));
+    expect(errorSpy).not.toHaveBeenCalled();
+    expect(warnSpy).toHaveBeenCalledWith(
+      "Recurse webring unavailable, using fallback links: fetch failed (ENOTFOUND)"
+    );
+  });
+
+  it("uses fallback links when the response is not ok", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: false,
+        status: 503,
+        json: () => Promise.reject(new SyntaxError("Unexpected token '<'")),
+      })
+    );
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    render(await RecurseRing({}));
+    expect(warnSpy).toHaveBeenCalledWith(
+      "Recurse webring unavailable, using fallback links: HTTP 503"
+    );
+    expect(screen.getByText("Random Site").closest("a")).toHaveAttribute(
+      "href",
+      "https://ring.recurse.com/rand"
     );
   });
 

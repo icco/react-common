@@ -19,6 +19,7 @@ describe("XXIIVVRing", () => {
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue({
+        ok: true,
         text: () => Promise.resolve(mockHtml),
       })
     );
@@ -41,7 +42,7 @@ describe("XXIIVVRing", () => {
       "fetch",
       vi.fn().mockRejectedValue(new Error("network error"))
     );
-    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(console, "warn").mockImplementation(() => {});
     render(await XXIIVVRing({}));
     expect(screen.getByText("Previous Site").closest("a")).toHaveAttribute(
       "href",
@@ -57,10 +58,48 @@ describe("XXIIVVRing", () => {
     );
   });
 
+  it("logs one warning line with the failure code when fetch fails", async () => {
+    const cause = Object.assign(new Error("Connect Timeout Error"), {
+      code: "UND_ERR_CONNECT_TIMEOUT",
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockRejectedValue(new TypeError("fetch failed", { cause }))
+    );
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    render(await XXIIVVRing({}));
+    expect(errorSpy).not.toHaveBeenCalled();
+    expect(warnSpy).toHaveBeenCalledWith(
+      "XXIIVV webring unavailable, using fallback links: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
+    );
+  });
+
+  it("uses fallback links when the response is not ok", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: false,
+        status: 502,
+        text: () => Promise.resolve(mockHtml),
+      })
+    );
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    render(await XXIIVVRing({}));
+    expect(warnSpy).toHaveBeenCalledWith(
+      "XXIIVV webring unavailable, using fallback links: HTTP 502"
+    );
+    expect(screen.getByText("Random Site").closest("a")).toHaveAttribute(
+      "href",
+      "https://lieu.cblgh.org/random"
+    );
+  });
+
   it("skips list items without a link", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue({
+        ok: true,
         text: () =>
           Promise.resolve(`
 <html><body>

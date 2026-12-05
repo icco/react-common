@@ -13,6 +13,16 @@ export type RingSite = {
   url: string;
 };
 
+const describeFailure = (error: unknown): string => {
+  if (!(error instanceof Error)) {
+    return String(error);
+  }
+  const code = (error as { cause?: { code?: unknown } }).cause?.code;
+  return typeof code === "string"
+    ? `${error.message} (${code})`
+    : error.message;
+};
+
 const fetchSites = async (): Promise<{
   prev: string;
   rand: string;
@@ -22,6 +32,9 @@ const fetchSites = async (): Promise<{
     const response = await fetch(
       "https://raw.githack.com/Qwuke/recurse-ring/main/sites.json"
     );
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
     const sites = await response.json();
 
     const currentUUID = "b3e98b33-7464-4211-ba0b-5cc38ebb03e9";
@@ -45,7 +58,9 @@ const fetchSites = async (): Promise<{
       };
     }
   } catch (error) {
-    console.error("Error fetching ring data:", error);
+    console.warn(
+      `Recurse webring unavailable, using fallback links: ${describeFailure(error)}`
+    );
   }
 
   return null;

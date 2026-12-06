@@ -98,8 +98,8 @@
     "trailingComma": "es5"
   },
   "dependencies": {
-    "@wrksz/themes": "^2.1.1",
-    "lucide-react": "^1.82.0",
+    "@wrksz/themes": "^2.1.2",
+    "lucide-react": "^1.84.0",
     "vivus": "^0.4.6"
   },
   "devDependencies": {
@@ -108,7 +108,7 @@
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.13",
     "@types/jsdom": "^30.0.0",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "jsdom": "^31.0.1",
@@ -118,7 +118,7 @@
     "react-dom": "^19.3.1",
     "tsup": "^9.0.0",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "jsdom": ">=20.0.0",

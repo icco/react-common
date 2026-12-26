@@ -2,7 +2,7 @@
   "name": "@icco/react-common",
   "version": "2026.11225.1",
   "type": "module",
-  "packageManager": "pnpm@11.15.0",
+  "packageManager": "pnpm@12.31.0+sha512.90cdfee8c65ef9820815252693b0ca14d16bb15283fb5729d82b37dc33c46f69a0dc2539c0cca8a7f737a5a1e20a351d630611ce0809504f824daa7e36f4b9d0",
   "private": false,
   "main": "dist/index.cjs",
   "module": "dist/index.js",
@@ -99,7 +99,7 @@
   },
   "dependencies": {
     "@wrksz/themes": "^2.1.2",
-    "lucide-react": "^1.91.0",
+    "lucide-react": "^1.96.0",
     "vivus": "^0.4.6"
   },
   "devDependencies": {
@@ -108,16 +108,16 @@
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.15",
     "@types/jsdom": "^30.0.0",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-react": "^6.4.0",
     "jsdom": "^31.3.0",
-    "next": "^16.5.1",
-    "prettier": "^3.10.2",
+    "next": "^16.5.3",
+    "prettier": "^3.10.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tsup": "^9.0.0",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },
   "peerDependencies": {

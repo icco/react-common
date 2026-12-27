@@ -60,6 +60,44 @@ describe("Footer", () => {
     expect(screen.queryByTitle("Privacy Policy")).not.toBeInTheDocument();
   });
 
+  it("links the privacy policy to natwelch.com by default", async () => {
+    await renderFooter();
+    expect(screen.getByTitle("Privacy Policy")).toHaveAttribute(
+      "href",
+      "https://natwelch.com/privacy"
+    );
+  });
+
+  it("links the privacy policy to privacyHref when provided", async () => {
+    await renderFooter({ privacyHref: "/privacy" });
+    expect(screen.getByTitle("Privacy Policy")).toHaveAttribute(
+      "href",
+      "/privacy"
+    );
+  });
+
+  it("shows a terms link when termsHref is provided", async () => {
+    await renderFooter({ termsHref: "/terms" });
+    expect(screen.getByTitle("Terms of Service")).toHaveAttribute(
+      "href",
+      "/terms"
+    );
+  });
+
+  it("hides the terms link by default", async () => {
+    await renderFooter();
+    expect(screen.queryByTitle("Terms of Service")).not.toBeInTheDocument();
+  });
+
+  it("shows the terms link when it is the only icon link", async () => {
+    await renderFooter({
+      termsHref: "/terms",
+      showRecurseCenter: false,
+      showPrivacyPolicy: false,
+    });
+    expect(screen.getByTitle("Terms of Service")).toBeInTheDocument();
+  });
+
   it("shows a source repo link when provided", async () => {
     await renderFooter({ sourceRepo: "https://github.com/icco/test" });
     expect(screen.getByTitle("Source Code")).toBeInTheDocument();

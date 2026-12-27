@@ -1,4 +1,4 @@
-import { CodeXml, FileCheck, Pencil } from "lucide-react";
+import { CodeXml, FileCheck, Pencil, Scale } from "lucide-react";
 import Link from "next/link";
 
 import { RecurseLogo } from "./RecurseLogo";
@@ -11,6 +11,10 @@ export interface FooterProps {
   editUrl?: string;
   showRecurseCenter?: boolean;
   showPrivacyPolicy?: boolean;
+  /** Privacy policy URL, for a site that has its own. */
+  privacyHref?: string;
+  /** Terms of service URL; the link is shown only when this is set. */
+  termsHref?: string;
   showSocial?: boolean;
   showRecurseRing?: boolean;
   showXXIIVVRing?: boolean;
@@ -22,13 +26,19 @@ export const Footer = async ({
   editUrl,
   showRecurseCenter = true,
   showPrivacyPolicy = true,
+  privacyHref = "https://natwelch.com/privacy",
+  termsHref,
   showSocial = true,
   showRecurseRing = true,
   showXXIIVVRing = true,
 }: FooterProps) => {
   const currentYear = new Date().getFullYear();
   const hasIconNav =
-    editUrl || showRecurseCenter || sourceRepo || showPrivacyPolicy;
+    editUrl ||
+    showRecurseCenter ||
+    sourceRepo ||
+    showPrivacyPolicy ||
+    termsHref;
   const hasSocialSection = showSocial || showRecurseRing || showXXIIVVRing;
 
   const [{ RecurseRing }, { XXIIVVRing }] = await Promise.all([
@@ -81,10 +91,23 @@ export const Footer = async ({
             {showPrivacyPolicy && (
               <Link
                 className="blue ms-2"
-                href="https://natwelch.com/privacy"
+                href={privacyHref}
                 title="Privacy Policy"
               >
                 <FileCheck
+                  className="inline-block h-4 w-4"
+                  width={16}
+                  height={16}
+                />
+              </Link>
+            )}
+            {termsHref && (
+              <Link
+                className="blue ms-2"
+                href={termsHref}
+                title="Terms of Service"
+              >
+                <Scale
                   className="inline-block h-4 w-4"
                   width={16}
                   height={16}
